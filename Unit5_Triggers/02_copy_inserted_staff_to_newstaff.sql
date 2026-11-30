@@ -1,0 +1,16 @@
+-- Practical 2: Copy newly inserted STAFF records into NEWSTAFF
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE TRIGGER INSERT_NEWSTAFF
+AFTER INSERT ON STAFF
+FOR EACH ROW
+BEGIN
+    INSERT INTO NEWSTAFF
+    VALUES (:NEW.SID, :NEW.SName, :NEW.Dno, :NEW.Dname,
+            :NEW.Gender, :NEW.Age, :NEW.BasicPay);
+END;
+/
+
+-- Test:
+-- INSERT INTO STAFF VALUES (106, 'Rahul', 10, 'HR', 'Male', 27, 28000);
+-- SELECT * FROM NEWSTAFF;

@@ -1,0 +1,33 @@
+-- Practical 3: Display gross pay for staff member by SID
+SET SERVEROUTPUT ON;
+
+DECLARE
+    V_SID NUMBER := &SID;
+    V_NAME STAFF.SName%TYPE;
+    V_BASIC STAFF.BasicPay%TYPE;
+    V_HRA NUMBER;
+    V_DA NUMBER;
+    V_MEDICAL NUMBER := 500;
+    V_PF NUMBER;
+    V_GROSS NUMBER;
+BEGIN
+    SELECT SName, BasicPay INTO V_NAME, V_BASIC
+    FROM STAFF WHERE SID = V_SID;
+
+    V_HRA := V_BASIC * 0.15;
+    V_DA := V_BASIC * 0.50;
+    V_PF := V_BASIC * 0.10;
+    V_GROSS := V_BASIC + V_DA + V_HRA + V_MEDICAL - V_PF;
+
+    DBMS_OUTPUT.PUT_LINE('Staff Name: ' || V_NAME);
+    DBMS_OUTPUT.PUT_LINE('Basic Pay: ' || V_BASIC);
+    DBMS_OUTPUT.PUT_LINE('HRA: ' || V_HRA);
+    DBMS_OUTPUT.PUT_LINE('DA: ' || V_DA);
+    DBMS_OUTPUT.PUT_LINE('Medical: ' || V_MEDICAL);
+    DBMS_OUTPUT.PUT_LINE('PF: ' || V_PF);
+    DBMS_OUTPUT.PUT_LINE('Gross Pay: ' || V_GROSS);
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Staff ID Not Found');
+END;
+/

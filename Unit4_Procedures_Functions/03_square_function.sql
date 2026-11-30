@@ -1,0 +1,23 @@
+-- Practical 3: Function to return square of a number
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE FUNCTION FIND_SQUARE(N IN NUMBER)
+RETURN NUMBER
+IS
+BEGIN
+    RETURN N * N;
+END;
+/
+
+DECLARE
+    V_NUM NUMBER := 5;
+    V_RESULT NUMBER;
+BEGIN
+    V_RESULT := FIND_SQUARE(V_NUM);
+    DBMS_OUTPUT.PUT_LINE('Number: ' || V_NUM);
+    DBMS_OUTPUT.PUT_LINE('Square: ' || V_RESULT);
+END;
+/
+
+-- Execute from SQL command line:
+SELECT FIND_SQUARE(10) AS SQUARE FROM DUAL;

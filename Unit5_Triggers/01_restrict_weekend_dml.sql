@@ -1,0 +1,17 @@
+-- Practical 1: Restrict DML access to STAFF on weekends.
+-- IMPORTANT: A normal table DML trigger cannot block SELECT statements.
+-- This trigger restricts INSERT, UPDATE and DELETE on Saturday/Sunday.
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE TRIGGER RESTRICT_WEEKEND
+BEFORE INSERT OR UPDATE OR DELETE ON STAFF
+BEGIN
+    IF TO_CHAR(SYSDATE, 'DY', 'NLS_DATE_LANGUAGE=ENGLISH')
+       IN ('SAT', 'SUN') THEN
+        RAISE_APPLICATION_ERROR(
+            -20001,
+            'Access to STAFF table is restricted on weekends'
+        );
+    END IF;
+END;
+/

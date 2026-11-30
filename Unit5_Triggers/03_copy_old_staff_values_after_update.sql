@@ -1,0 +1,16 @@
+-- Practical 3: Store old STAFF values in NEWSTAFF after an update
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE TRIGGER UPDATE_NEWSTAFF
+AFTER UPDATE ON STAFF
+FOR EACH ROW
+BEGIN
+    INSERT INTO NEWSTAFF
+    VALUES (:OLD.SID, :OLD.SName, :OLD.Dno, :OLD.Dname,
+            :OLD.Gender, :OLD.Age, :OLD.BasicPay);
+END;
+/
+
+-- Test:
+-- UPDATE STAFF SET BasicPay = 35000 WHERE SID = 101;
+-- SELECT * FROM NEWSTAFF;
